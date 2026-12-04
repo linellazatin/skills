@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+### New
+
+- Added [`verify-release`](skills/verify-release/SKILL.md) for release readiness before tagging or publishing: freeze the candidate into an isolated base, run the declared gate suite, verify shipped artifacts and live compatibility lanes, and issue a stance verdict (`blocked` / `candidate` / `sign-off`).
+  - Ships two stdlib-only Python helpers (frozen base builder, gate/job runner) and references for verdicts, lanes, gate recipes, and failure modes. Its trigger description is release-specific with outcome-based boundaries, so it routes correctly when installed individually.
+
 ## 0.4.0
 
 ### New

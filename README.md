@@ -21,6 +21,7 @@ Install the folders you need from `skills/`. Keep references and helper paths re
 | [debug-systematically](skills/debug-systematically/SKILL.md) | Diagnose failures with evidence; apply and verify fixes only when authorized. |
 | [test-first](skills/test-first/SKILL.md) | Develop behavior through red-green-refactor cycles, design diagnostic and isolated tests, and protect refactors with characterization coverage. |
 | [verify-work](skills/verify-work/SKILL.md) | Check scoped readiness against current evidence; distinguish required gaps, explicit user deferrals, and user acceptance. |
+| [verify-release](skills/verify-release/SKILL.md) | Assess release readiness before tagging or publishing: freeze the candidate, run the declared gate suite, verify artifacts and live lanes, and issue a sign-off verdict. |
 
 Work inline, run only the checks the task calls for, and get permission before taking Git actions.
 
@@ -39,6 +40,7 @@ Choose the primary skill by the result you need:
 | Report defects or omissions in code, docs, or plans; evaluate review feedback | `review-code` |
 | Implement specified behavior or an established correction | `test-first` |
 | Establish completion or readiness against requirements | `verify-work` |
+| Establish release readiness or pre-release sign-off | `verify-release` |
 | Create, extract, rewrite, validate, or package a reusable skill | `craft-skill` |
 | Assess an existing skill against cases, compare revisions, or recheck a fix | `skill-buffer` |
 
