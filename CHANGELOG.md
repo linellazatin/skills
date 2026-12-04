@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+### Fixed
+
+- `verify-release`'s frozen base builder (`make_base.py`) no longer dies on unstaged deletions: the tracked-file enumeration is filtered to files present in the working tree, so deletions that are not yet staged are excluded from the snapshot and baseline manifest instead of failing the freeze. Git-tracked symlinks, including dangling ones, are still preserved in the snapshot (copied but not hashed). Added deterministic regressions for both cases.
+
 ## 0.5.0
 
 ### New

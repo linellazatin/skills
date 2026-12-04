@@ -81,7 +81,8 @@ def git(root, *args):
 
 
 def tracked_paths(root):
-    return [p for p in git(root, "ls-files", "-z").split("\0") if p]
+    return [p for p in git(root, "ls-files", "-z").split("\0")
+            if p and ((root / p).is_file() or (root / p).is_symlink())]
 
 
 def untracked_paths(root):

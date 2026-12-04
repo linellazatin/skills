@@ -71,6 +71,31 @@ class MakeBaseTest(unittest.TestCase):
         info = self.summary(proc)
         self.assertEqual((Path(info["checkout"]) / "README.md").read_text(), "after\n")
 
+    def test_unstaged_deletions_are_excluded(self):
+        repo = make_repo(self.tmp, {"README.md": "kept\n", "src/old.js": "old"})
+        (repo / "src" / "old.js").unlink()
+        proc = run_base("--repo", str(repo))
+        info = self.summary(proc)
+        self.assertEqual(info["files"], 1)
+        checkout = Path(info["checkout"])
+        self.assertTrue((checkout / "README.md").exists())
+        self.assertFalse((checkout / "src" / "old.js").exists())
+        manifest = json.loads((Path(info["base"]) / "baseline.json").read_text())["files"]
+        self.assertEqual(set(manifest), {"README.md"})
+
+    def test_tracked_dangling_symlink_is_preserved(self):
+        repo = make_repo(self.tmp, {"README.md": "kept\n"})
+        (repo / "link").symlink_to("missing-target")
+        git(repo, "add", "link")
+        git(repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+            "commit", "-qm", "link")
+        proc = run_base("--repo", str(repo))
+        info = self.summary(proc)
+        self.assertEqual(info["files"], 1)
+        self.assertTrue((Path(info["checkout"]) / "link").is_symlink())
+        manifest = json.loads((Path(info["base"]) / "baseline.json").read_text())["files"]
+        self.assertEqual(set(manifest), {"README.md"})
+
     def test_untracked_files_default_and_flag(self):
         repo = make_repo(self.tmp, {"README.md": "tracked\n"})
         (repo / "untracked.txt").write_text("untracked\n")
